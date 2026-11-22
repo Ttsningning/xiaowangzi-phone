@@ -652,6 +652,7 @@ input,textarea,select{font:inherit;color:var(--text)}
 <link rel="stylesheet" href="visitors.css">
 <link rel="stylesheet" href="model-picker.css">
 <link rel="stylesheet" href="companion.css">
+<link rel="stylesheet" href="social-life.css">
 </head>
 <body>
 <div id="phone">
@@ -1248,7 +1249,7 @@ function weatherLine(){const it=S.home.pages?.flat().find(i=>i.kind==='weather'&
 function formSheet(title,fields,data,options={}){return new Promise(res=>{
   const d=structuredClone(data||{}),s=$('#sheet');s.classList.toggle('photo-editor',!!options.photoEditor);
   const draw=()=>{s.innerHTML=`<h3 class="sht">${esc(title)}</h3>${options.hint?`<p class="hint" style="margin:8px 6px 16px;line-height:1.8">${esc(options.hint)}</p>`:''}`+fields.filter(f=>!f.when||f.when(d)).map(f=>{const v=d[f.k]??'';switch(f.t){
-    case 'text':return `<div class="field"><label>${f.l}</label><input data-f="${f.k}" value="${esc(v)}" placeholder="${esc(f.ph||'')}"${f.num?' inputmode="decimal"':''}></div>`;
+    case 'password':case 'text':return `<div class="field"><label>${f.l}</label><input type="${f.t==='password'?'password':'text'}" data-f="${f.k}" value="${esc(v)}" placeholder="${esc(f.ph||'')}"${f.num?' inputmode="decimal"':''}></div>`;
     case 'textarea':case 'lines':return `<div class="field"><label>${f.l}</label><textarea data-f="${f.k}" placeholder="${esc(f.ph||'')}">${esc(v)}</textarea></div>`;
     case 'multi':return `<div class="field"><label>${f.l}</label><div class="fchips">${f.opts.map(([id,n])=>`<button data-fmul="${f.k}" data-v="${esc(id)}" class="${(d[f.k]||[]).includes(id)?'on':''}">${esc(n)}</button>`).join('')}</div></div>`;
     case 'date':return `<div class="field"><label>${f.l}</label><input type="date" data-f="${f.k}" value="${esc(v)}"></div>`;
@@ -2879,11 +2880,12 @@ function underColor(){
 <script src="model-picker.js"></script>
 <script src="vertex-api.js"></script>
 <script src="vertex-config.js"></script>
+<script src="social-life.js"></script>
 <script>
 /* ========== 启动 ========== */
 (async()=>{
   try{await load()}catch(e){toast('本地存储打不开：'+e.message,6000);for(const k in DEFAULTS)S[k]??=structuredClone(DEFAULTS[k])}
-  wmInit();if(typeof starInit==='function')starInit();presetList();syncUnread();fitPhone();tick();applyTheme();renderHome();if(typeof foxInit==='function')foxInit();
+  wmInit();if(typeof starInit==='function')starInit();if(typeof lifeInit==='function')lifeInit();presetList();syncUnread();fitPhone();tick();applyTheme();renderHome();if(typeof foxInit==='function')foxInit();
   if(!S.settings.showLock)$('#lock').classList.add('hide');
   setTimeout(checkProactive,2500);
 })();
